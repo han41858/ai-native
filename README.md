@@ -8,6 +8,8 @@ AI 도구를 활용한 개발을 위한 공통 지침과 GitHub 설정 템플릿
 - [AGENTS.md](AGENTS.md): AI 개발 도구가 따를 공통 작업 지침
 - [AI 개발 자동화 지침](docs/ai-automation.md): Issue 기반 개발·리뷰·CI·머지·종료와 장애 복구 요구사항
 - [AI 개발 자동화 체크리스트](docs/ai-automation-checklist.md): 프로젝트별 도입·개선 및 회귀 검증 기준
+- [자동 개발 Issue 작성 기준](docs/ai-automation-issues.md): 자동 개발용 Issue의 범위·분할·완료 조건
+- [모델 사용량 집계 기준](docs/ai-automation-usage.md): 공급자별 토큰·캐시 사용량 기록과 집계
 - [main.json](.github/rulesets/main.json) / [dev.json](.github/rulesets/dev.json): 브랜치 룰셋
 - [PR 템플릿](.github/PULL_REQUEST_TEMPLATE.md): 변경 내용과 검증 결과를 정리하는 기본 양식
 - [Prettier 설정](templates/prettier/prettier.config.mjs): 프로젝트에서 선택해 사용하는 포맷 설정
