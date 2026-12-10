@@ -12,7 +12,6 @@ AI 도구를 활용한 개발을 위한 공통 지침과 GitHub 설정 템플릿
 - [상태 기록 공통 필드](docs/ai-automation-state.md): 관측 도구가 저장소 구분 없이 읽는 상태 기록의 필드 이름·형식
 - [모델 사용량 집계 기준](docs/ai-automation-usage.md): 공급자별 토큰·캐시 사용량 기록과 집계
 - [CI·Release 기준](docs/ci-release.md): CI 구성과 GitHub Release·Tag·Deployment 운영 기준
-- [변경 이력](CHANGELOG.md): 공통 지침의 변경과 프로젝트별 조치 필요 여부
 - [main.json](.github/rulesets/main.json) / [dev.json](.github/rulesets/dev.json): 브랜치 룰셋
 - [PR 템플릿](.github/PULL_REQUEST_TEMPLATE.md): 변경 내용과 검증 결과를 정리하는 기본 양식
 - [Prettier 설정](templates/prettier/prettier.config.mjs): 프로젝트에서 선택해 사용하는 포맷 설정
@@ -37,7 +36,7 @@ AI 도구를 활용한 개발을 위한 공통 지침과 GitHub 설정 템플릿
 ```
 
 - 경계 안은 ai-native의 내용을 그대로 유지하고, 프로젝트 고유 지침은 경계 밖에 둡니다. 공통 지침과 다르게 운영하는 항목은 경계 밖에 이유와 함께 적습니다.
-- 갱신할 때는 [변경 이력](CHANGELOG.md)에서 기준 커밋 이후의 항목을 확인해 필요한 조치만 반영하고 기준 커밋을 바꿉니다.
+- 갱신할 때는 기준 커밋 이후의 ai-native 커밋과 PR을 확인해 필요한 변경만 반영하고 기준 커밋을 바꿉니다.
 - 공통 지침을 복사하지 않고 링크로 참조하는 프로젝트도 참조하는 커밋 SHA를 같은 방식으로 기록합니다.
 
 ## AI 개발 자동화 도입
