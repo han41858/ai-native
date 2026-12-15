@@ -42,7 +42,7 @@ AI 도구를 활용한 개발을 위한 공통 지침과 GitHub 설정 템플릿
 
 ## AI 개발 자동화 도입
 
-ai-native는 자동화 요구사항과 검증 기준을 관리합니다. [ai-dev-workflows](https://github.com/han41858/ai-dev-workflows)에서는 여러 프로젝트가 함께 사용할 GitHub Actions 워크플로를 준비하고 있습니다.
+ai-native는 자동화 요구사항과 검증 기준을 관리합니다. [ai-dev-workflows](https://github.com/han41858/ai-dev-workflows)에서는 여러 프로젝트가 함께 사용하는 GitHub Action과 호출 워크플로 템플릿을 관리합니다. 도입 전 [공통 라벨 규격](docs/ai-automation.md#공통-라벨-규격)과 사용하려는 엔진 버전의 동작을 대조합니다.
 
 자동화를 도입하거나 개선할 때는 위 지침과 체크리스트로 필요한 기능을 파악하고, 공통 구현을 사용하려면 해당 저장소에서 릴리스 여부와 지원 범위를 먼저 확인합니다. 자동화 도입과 공통 구현 사용은 선택 사항입니다.
 
