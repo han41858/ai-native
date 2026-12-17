@@ -8,7 +8,7 @@ AI 도구를 활용한 개발을 위한 공통 지침과 GitHub 설정 템플릿
 - [AGENTS.md](AGENTS.md): AI 개발 도구가 따를 공통 작업 지침
 - [AI 개발 자동화 지침](docs/ai-automation.md): Issue 기반 개발·리뷰·CI·머지·종료와 장애 복구 요구사항
 - [AI 개발 자동화 체크리스트](docs/ai-automation-checklist.md): 프로젝트별 도입·개선 점검
-- [장애 회귀 검증](docs/ai-automation-regression.md) — 변경과 관련된 시나리오별 기대 결과
+- [장애 회귀 검증](docs/ai-automation-regression.md): 변경과 관련된 시나리오별 기대 결과
 - [자동 개발 Issue 작성 기준](docs/ai-automation-issues.md): 자동 개발용 Issue의 범위·분할·완료 조건
 - [상태 기록 공통 필드](docs/ai-automation-state.md): 관측 도구가 저장소 구분 없이 읽는 상태 기록의 필드 이름·형식
 - [모델 사용량 집계 기준](docs/ai-automation-usage.md): 공급자별 토큰·캐시 사용량 기록과 집계
