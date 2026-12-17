@@ -7,7 +7,8 @@ AI 도구를 활용한 개발을 위한 공통 지침과 GitHub 설정 템플릿
 
 - [AGENTS.md](AGENTS.md): AI 개발 도구가 따를 공통 작업 지침
 - [AI 개발 자동화 지침](docs/ai-automation.md): Issue 기반 개발·리뷰·CI·머지·종료와 장애 복구 요구사항
-- [AI 개발 자동화 체크리스트](docs/ai-automation-checklist.md): 프로젝트별 도입·개선 및 회귀 검증 기준
+- [AI 개발 자동화 체크리스트](docs/ai-automation-checklist.md): 프로젝트별 도입·개선 점검
+- [장애 회귀 검증](docs/ai-automation-regression.md) — 변경과 관련된 시나리오별 기대 결과
 - [자동 개발 Issue 작성 기준](docs/ai-automation-issues.md): 자동 개발용 Issue의 범위·분할·완료 조건
 - [상태 기록 공통 필드](docs/ai-automation-state.md): 관측 도구가 저장소 구분 없이 읽는 상태 기록의 필드 이름·형식
 - [모델 사용량 집계 기준](docs/ai-automation-usage.md): 공급자별 토큰·캐시 사용량 기록과 집계
@@ -44,7 +45,9 @@ AI 도구를 활용한 개발을 위한 공통 지침과 GitHub 설정 템플릿
 
 ai-native는 자동화 요구사항과 검증 기준을 관리합니다. [ai-dev-workflows](https://github.com/han41858/ai-dev-workflows)에서는 여러 프로젝트가 함께 사용하는 GitHub Action과 호출 워크플로 템플릿을 관리합니다. 도입 전 [공통 라벨 규격](docs/ai-automation.md#공통-라벨-규격)과 사용하려는 엔진 버전의 동작을 대조합니다.
 
-자동화를 도입하거나 개선할 때는 위 지침과 체크리스트로 필요한 기능을 파악하고, 공통 구현을 사용하려면 해당 저장소에서 릴리스 여부와 지원 범위를 먼저 확인합니다. 자동화 도입과 공통 구현 사용은 선택 사항입니다.
+자동화를 도입하거나 개선할 때는 위 지침과 체크리스트로 필요한 기능을 파악하고, 공통 구현을 사용하려면 검토한 엔진의 전체 커밋 SHA와 호출 워크플로를 함께 확인합니다. [갱신과 복귀](https://github.com/han41858/ai-dev-workflows/blob/main/docs/updates.md) 절차는 엔진에서 관리합니다. 자동화 도입과 공통 구현 사용은 선택 사항입니다.
+
+**자동 머지를 쓰는 경우** 기본 Ruleset만으로는 공통 엔진의 자동 머지 조건을 충족하지 못합니다. 대상 브랜치에 PR과 최신 기준 반영을 강제하고 실제 필수 CI Job 이름을 등록하세요. [엔진 도입 절차](https://github.com/han41858/ai-dev-workflows/blob/main/docs/adoption.md#연동-목록)에서 권한과 보호 조건을 확인합니다.
 
 ## Prettier 설정 사용
 
