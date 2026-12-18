@@ -49,8 +49,27 @@
 | `reviewer` | `codex` \| `claude` | 리뷰어가 정해진 뒤 | 리뷰 담당 |
 | `model` | 문자열 | 현재 단계의 모델이 확인된 뒤 | 현재 단계를 실제로 수행한 모델 이름. 설정값이나 이전 시도로 추정하지 않음 |
 | `reasonCode` | 영문 소문자 코드 | `needs_human`, `failed`, `stopped`, `ci_failed`일 때 필수 | 구조화된 사유 코드. 프로젝트가 목록을 문서화 |
+| `reasonDetailCode` | 영문 소문자 코드 | 선택. 모델이 사람 확인을 요청한 경우 | 표시용 세부 분류. 아래 표 참고 |
 | `reason` | 문자열 | 사유가 있을 때 | 사람이 읽는 사유. 표시용이며 관측 도구가 비교하지 않음 |
 | `resumable` | 불리언 | 중단·실패 상태일 때 | 같은 Issue에서 재개할 수 있는지 |
+
+## 사람 확인 세부 사유
+
+개발자나 독립 리뷰어가 `needs_human`을 반환하면 현재 `phase`와 `reasonCode`(`developer_blocked` 또는 `review_blocked`)를 유지합니다. 모델은 아래 분류 중 하나를 고르고 엔진은 그에 대응하는 고정 문구로 `reason`을 작성합니다.
+
+| `reasonDetailCode` | 의미 |
+| --- | --- |
+| `unclear_requirements` | 요구사항이 불명확함 |
+| `missing_context` | 작업에 필요한 정보 부족 |
+| `edit_scope` | 허용된 편집 범위 밖의 변경 필요 |
+| `conflicting_requirements` | 요구사항 간 충돌 |
+| `insufficient_evidence` | 검증 근거 부족 |
+| `human_decision` | 그 밖의 사람 판단 필요 |
+
+- 모델의 분류가 없거나 유효하지 않으면 추가 호출 없이 `human_decision`으로 처리합니다. 세부 분류는 참고용이며 승인·재시도·재개·머지 조건에 사용하지 않습니다.
+- 보류 응답의 요약과 지적 원문은 Issue 댓글, 디코딩한 상태 표식 전체, PR 리뷰와 이력, Job Summary 및 로그에 남기지 않습니다. 재개할 때도 과거 보류 원문을 다시 게시하지 않습니다.
+- 엔진이 직접 확인한 개발 턴 소진(`budget_exhausted`)이나 리뷰 지적 상한 초과(`review_blocked`)는 세부 분류 없이 확인한 사실을 표시합니다. 상태가 바뀌면 이전 세부 분류를 제거합니다.
+- `common.version`은 1을 유지합니다. 관측 도구는 필드가 없거나 형식이 유효한 미지의 코드이면 기존 단계·사유 코드로 표시합니다. 표시 문구에서 분류를 추정하지 않습니다.
 
 ## 단계 코드
 
@@ -73,7 +92,7 @@
 
 ## 값 규칙
 
-- `status`, `phase`, `reasonCode`는 영문 소문자와 밑줄만 씁니다. 화면에 보이지 않는 값이므로 표시용 한글 이름은 관측 도구나 댓글 본문에서 따로 대응시킵니다.
+- `status`, `phase`, `reasonCode`, `reasonDetailCode`는 영문 소문자와 밑줄만 씁니다. 화면에 보이지 않는 값이므로 표시용 한글 이름은 관측 도구나 댓글 본문에서 따로 대응시킵니다.
 - 프로젝트 고유 상태를 쓰면 권장 상태와의 대응 관계를 문서화합니다. 같은 의미에 다른 이름을 새로 만들지 않습니다(예: `waiting_dependency`와 `waiting_predecessor`, `waiting_ci`와 `awaiting_ci`).
 - 비밀, 소스 원문, 요청 본문, 추론 서명은 기록하지 않습니다.
 
