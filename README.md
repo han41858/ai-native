@@ -62,7 +62,7 @@ ai-native는 자동화 요구사항과 검증 기준을 관리합니다. [ai-dev
 
 ### 공통 지침 전파 알림
 
-`공통 지침 검증`은 PR과 main에서 제목, 관리 경계 혼입, 상대 문서 링크를 확인합니다.
+`공통 지침 검증`은 PR과 push에서 제목, 관리 경계 혼입, 상대 문서 링크를 확인합니다.
 main 검증 후 `SYNC_NOTIFY=true`인 경우에만 `sync-notify` 환경의
 `SYNC_DISPATCH_TOKEN`으로 ai-dev-workflows에 `guidelines-updated` 이벤트를 보냅니다.
 환경은 main으로 제한하고 GitHub의 repository_dispatch에 필요한 대상 저장소 한 곳의

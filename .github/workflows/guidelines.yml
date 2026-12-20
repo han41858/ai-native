@@ -2,7 +2,6 @@ name: 공통 지침 검증
 on:
   pull_request:
   push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
