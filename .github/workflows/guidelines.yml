@@ -1,8 +1,6 @@
 name: 공통 지침 검증
-on:
-  pull_request:
-  push:
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
+run-name: 공통 지침 검증 · ${{ github.ref_name }}
 permissions:
   contents: read
 jobs:
@@ -15,6 +13,12 @@ jobs:
         with:
           persist-credentials: false
       - run: node scripts/check-guidelines.mjs
+      - name: 손상된 지침 거부 확인
+        run: |
+          cp AGENTS.md "$RUNNER_TEMP/AGENTS.md"
+          echo "<!-- ai-native:begin -->" >> AGENTS.md
+          if node scripts/check-guidelines.mjs 2>/dev/null; then exit 1; fi
+          mv "$RUNNER_TEMP/AGENTS.md" AGENTS.md
   notify:
     name: 전파 실행기 알림
     needs: validate
