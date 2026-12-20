@@ -1,0 +1,30 @@
+name: 공통 지침 검증
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: 지침 형식과 문서 링크
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: node scripts/check-guidelines.mjs
+  notify:
+    name: 전파 실행기 알림
+    needs: validate
+    if: github.repository == 'han41858/ai-native' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.SYNC_NOTIFY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    environment: sync-notify
+    steps:
+      - name: 공통 저장소 재대조 요청
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_DISPATCH_TOKEN }}
+        run: gh api --method POST repos/han41858/ai-dev-workflows/dispatches -f event_type=guidelines-updated
