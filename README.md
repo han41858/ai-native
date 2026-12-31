@@ -59,3 +59,7 @@ ai-native는 자동화 요구사항과 검증 기준을 관리합니다. [ai-dev
 
 설정 파일만으로 자동 실행되지는 않습니다. 템플릿 경로에서는 자동 탐색되지 않으며,
 기존 포매터가 있다면 해당 설정과 실행 방식을 유지합니다.
+
+## 공통 지침 전파
+
+보호된 `main`에 머지된 `AGENTS.md` 또는 `docs/` 경로의 Markdown 변경은 [중앙 전파 실행](https://github.com/han41858/ai-dev-workflows/actions/workflows/sync.yml)을 요청합니다. 공통 지침 범위만 동기화하며 소비 저장소의 엔진 SHA는 유지합니다. `SYNC_DISPATCH_TOKEN`에는 중앙 저장소의 Actions 읽기·쓰기 권한만 부여합니다. 운영 스위치와 실패 시 재개 절차는 [중앙 운영 문서](https://github.com/han41858/ai-dev-workflows/blob/main/docs/sync.md)를 따릅니다.

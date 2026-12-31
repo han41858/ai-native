@@ -1,0 +1,42 @@
+name: 공통 지침 전파 요청
+on:
+  push:
+    branches: [main]
+    paths:
+      - AGENTS.md
+      - 'docs/**/*.md'
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    name: 공통 지침 전파 설정 검사
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: GitHub Actions 문법 검사
+        run: |
+          curl -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tgz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" .github/workflows/sync-guidance.yml
+  dispatch:
+    permissions: {}
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'han41858/ai-native' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: 중앙 전파 실행 요청
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_DISPATCH_TOKEN }}
+        run: |
+          jq -n --arg sha "$GITHUB_SHA" \
+            '{ref:"main",inputs:{mode:"auto",selection:"guidance",guidance_sha:$sha}}' |
+            gh api --method POST repos/han41858/ai-dev-workflows/actions/workflows/sync.yml/dispatches --input -
