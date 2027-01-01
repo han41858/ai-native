@@ -16,15 +16,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
+      - name: 검사 대상 워크플로 가져오기
+        run: |
+          source_repo="$RUNNER_TEMP/guidance-pr"
+          git init --quiet --bare "$source_repo"
+          git -C "$source_repo" fetch --quiet --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_REF"
+          test "$(git -C "$source_repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git -C "$source_repo" show "$GITHUB_SHA:.github/workflows/sync-guidance.yml" > "$RUNNER_TEMP/sync-guidance.yml"
       - name: GitHub Actions 문법 검사
         run: |
           curl -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tgz"
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
-          "$RUNNER_TEMP/actionlint" .github/workflows/sync-guidance.yml
+          "$RUNNER_TEMP/actionlint" "$RUNNER_TEMP/sync-guidance.yml"
   dispatch:
     permissions: {}
     if: >-
